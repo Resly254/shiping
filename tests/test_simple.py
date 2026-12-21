@@ -1,4 +1,4 @@
-# This file is meant to support the `find_packages` 
+# This file is meant to support the `find_packages`
 
 import unittest
 
