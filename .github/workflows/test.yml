@@ -1,5 +1,4 @@
-# this file is *not* meant to cover or endorse the use of GitHub Actions, but rather to
-# help test this project
+# this file is to help test this project 
 
 name: Test
 
@@ -9,7 +8,7 @@ jobs:
   test:
     strategy:
       matrix:
-        python: ['3.9', '3.10', '3.11', '3.12', '3.13']
+        python: ['3.10', '3.11', '3.12', '3.13']
         platform: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.platform }}
     steps:

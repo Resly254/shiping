@@ -1,39 +1,108 @@
-# A sample Python project
+Sample Python Project – Docker CI/CD
 
-![Python Logo](https://www.python.org/static/community_logos/python-logo.png "Sample inline image")
+A sample Python project demonstrating Python packaging, Docker containerization, and automated Docker image publishing using GitHub Actions.
 
-A sample project that exists as an aid to the [Python Packaging User
-Guide][packaging guide]'s [Tutorial on Packaging and Distributing
-Projects][distribution tutorial].
+Project Overview
 
-This project does not aim to cover best practices for Python project
-development as a whole. For example, it does not provide guidance or tool
-recommendations for version control, documentation, or testing.
+This project is based on the "PyPA Sample Project" (https://github.com/pypa/sampleproject).
 
-[The source for this project is available here][src].
+It demonstrates how a Python application can be packaged, containerized, and published to Docker Hub through a CI/CD pipeline.
 
-The metadata for a Python project is defined in the `pyproject.toml` file,
-an example of which is included in this project. You should edit this file
-accordingly to adapt this sample project to your needs.
+Technologies Used
 
-----
+- Python 3.12
+- Docker
+- Docker Hub
+- Git & GitHub
+- GitHub Actions
+- YAML
 
-This is the README file for the project.
+Project Structure
 
-The file should use UTF-8 encoding and can be written using
-[reStructuredText][rst] or [markdown][md use] with the appropriate [key set][md
-use]. It will be used to generate the project webpage on PyPI and will be
-displayed as the project homepage on common code-hosting services, and should be
-written for that purpose.
+sampleproject/
+├── .github/
+│   └── workflows/
+│       └── docker-build-push.yml
+├── src/
+│   └── sample/
+├── tests/
+├── Dockerfile
+├── .dockerignore
+├── pyproject.toml
+└── README.md
 
-Typical contents for this file would include an overview of the project, basic
-usage examples, etc. Generally, including the project changelog in here is not a
-good idea, although a simple “What's New” section for the most recent version
-may be appropriate.
+Running Locally
 
-[packaging guide]: https://packaging.python.org
-[distribution tutorial]: https://packaging.python.org/tutorials/packaging-projects/
-[src]: https://github.com/pypa/sampleproject
-[rst]: http://docutils.sourceforge.net/rst.html
-[md]: https://tools.ietf.org/html/rfc7764#section-3.5 "CommonMark variant"
-[md use]: https://packaging.python.org/specifications/core-metadata/#description-content-type-optional
+1. Clone the repository
+
+git clone YOUR_REPOSITORY_URL
+cd sampleproject
+
+2. Build the Docker image
+
+docker build -t sampleproject .
+
+3. Run the container
+
+docker run --rm sampleproject
+
+Docker Hub Publishing
+
+Docker images are automatically built and pushed to Docker Hub using GitHub Actions.
+
+CI/CD Workflow
+
+The pipeline performs the following operations:
+
+1. Checks out the repository.
+2. Sets up Docker Buildx.
+3. Authenticates with Docker Hub.
+4. Builds the Docker image.
+5. Tags the image.
+6. Pushes the image to Docker Hub.
+
+Workflow Triggers
+
+- Pushes to the "main" branch.
+- Pushes version tags matching "v*".
+- Pull requests targeting "main" trigger a build without publishing.
+
+Required GitHub Secrets
+
+Configure the following repository secrets:
+
+Secret| Description
+"DOCKERHUB_USERNAME"| Docker Hub username
+"DOCKERHUB_TOKEN"| Docker Hub access token
+
+Published Image
+
+Docker Hub repository:
+
+"YOUR_DOCKERHUB_USERNAME/sampleproject"
+
+Available tags:
+
+- "latest"
+- Git commit SHA
+
+Pulling and Running the Published Image
+
+docker pull YOUR_DOCKERHUB_USERNAME/sampleproject:latest
+
+Run:
+
+docker run --rm YOUR_DOCKERHUB_USERNAME/sampleproject:latest
+
+Learning Objectives
+
+- Understanding Docker image creation.
+- Writing and using Dockerfiles.
+- Automating builds using GitHub Actions.
+- Managing CI/CD workflows using YAML.
+- Publishing container images to Docker Hub.
+- Working with GitHub repository secrets.
+
+License
+
+Refer to the original project's license and terms.

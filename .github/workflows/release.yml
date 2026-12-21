@@ -1,5 +1,5 @@
-# this file is *not* meant to cover or endorse the use of GitHub Actions, but rather to
-# help make automated releases for this project
+# this file is to help make automated releases for this project
+# this project can be accessible to public
 
 name: Release
 
@@ -12,7 +12,7 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     permissions:
-      # IMPORTANT: this permission is mandatory for trusted publishing
+      
       id-token: write
     steps:
     - name: Checkout
