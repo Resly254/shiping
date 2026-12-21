@@ -14,7 +14,7 @@ import nox
 nox.options.sessions = ["lint"]
 
 # Define the minimal nox version required to run
-nox.options.needs_version = ">= 2026.10.20"
+nox.needs_version = ">= 2026.10.20"
 
 
 @nox.session
