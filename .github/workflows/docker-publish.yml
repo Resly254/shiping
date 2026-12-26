@@ -28,5 +28,5 @@ jobs:
           context: .
           push: true
           tags: |
-            thangicia/melvinresly-254:latest
-            thangicia/melvinresly-254:${{ github.sha }}
+            thangicia/melvinresly-254:python-project
+            
